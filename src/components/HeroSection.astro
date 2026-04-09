@@ -1,0 +1,27 @@
+---
+import { siteConfig } from "../data/site";
+---
+
+<section class="hero" id="inicio" aria-labelledby="hero-title">
+  <div class="hero__glow" aria-hidden="true"></div>
+  <div class="container hero__content">
+    <p class="hero__eyebrow">Ingenieria de software premium</p>
+    <h1 id="hero-title">
+      Construimos software que impulsa negocios,
+      <span>desde cero, sobre sistemas existentes o para cualquier reto tecnico.</span>
+    </h1>
+    <p class="hero__lead">
+      En {siteConfig.brand} desarrollamos soluciones robustas, seguras y escalables con enfoque en valor medible.
+      Tu proyecto no solo se ve bien: funciona, crece y se protege.
+    </p>
+    <div class="hero__actions">
+      <a class="btn btn--primary" href="#contacto">Solicitar diagnostico</a>
+      <a class="btn btn--ghost" href="#servicios">Ver servicios</a>
+    </div>
+    <ul class="hero__trust">
+      <li>Arquitectura empresarial</li>
+      <li>Enfoque OWASP</li>
+      <li>Entrega continua</li>
+    </ul>
+  </div>
+</section>

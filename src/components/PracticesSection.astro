@@ -1,0 +1,25 @@
+---
+import { engineeringPractices } from "../data/site";
+---
+
+<section class="practices" id="practicas" aria-labelledby="practices-title">
+  <div class="container">
+    <p class="section-kicker">Compromisos verificables</p>
+    <h2 id="practices-title">Buenas practicas que aplicamos de verdad</h2>
+    <p class="section-intro">
+      Estas practicas se aplican en este proyecto y se pueden auditar con evidencia tecnica, no solo como
+      promesa comercial.
+    </p>
+    <div class="practices__grid">
+      {
+        engineeringPractices.map((practice) => (
+          <article class="practice-card">
+            <h3>{practice.title}</h3>
+            <p>{practice.detail}</p>
+            <p class="practice-card__evidence">Aplicado: {practice.evidence}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

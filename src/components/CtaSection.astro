@@ -1,0 +1,126 @@
+---
+import { siteConfig } from "../data/site";
+
+const callNumber = siteConfig.phone.replace(/\s+/g, "");
+---
+
+<section class="cta" id="contacto" aria-labelledby="cta-title">
+  <div class="container cta__box" data-contact-email={siteConfig.email} data-contact-phone={callNumber}>
+    <h2 id="cta-title">
+      Da el siguiente paso: Estamos listos para transformar juntos tu necesidad en una solución de software de
+      alto rendimiento.
+    </h2>
+    <p>
+      Cuéntanos tu caso: MVP, producto enterprise, integración crítica o modernización. Diseñamos la ruta
+      técnica ideal.
+    </p>
+    <div class="cta__actions">
+      <button class="btn btn--primary" type="button" data-open-email-modal>Escribir por email</button>
+      <button class="btn btn--ghost" type="button" data-open-phone-modal>Llamar ahora</button>
+    </div>
+    <small>{siteConfig.location}</small>
+  </div>
+
+  <dialog class="contact-dialog" data-email-modal>
+    <form class="contact-dialog__panel" method="dialog">
+      <div class="contact-dialog__header">
+        <h3>Escribir por email</h3>
+        <button class="contact-dialog__close" type="button" aria-label="Cerrar" data-close-email-modal
+          >x</button
+        >
+      </div>
+      <p>Ingresa tu correo y mensaje. Abriremos tu cliente de email con todo listo para enviar.</p>
+
+      <label for="contact-email">Tu correo</label>
+      <input
+        id="contact-email"
+        name="contact-email"
+        type="email"
+        required
+        placeholder="tu-correo@dominio.com"
+      />
+
+      <label for="contact-message">Tu mensaje</label>
+      <textarea
+        id="contact-message"
+        name="contact-message"
+        rows={5}
+        required
+        placeholder="Cuéntanos qué necesitas construir o mejorar y cómo podemos ayudarte."></textarea>
+
+      <div class="contact-dialog__actions">
+        <button class="btn btn--primary" type="button" data-send-email>Enviar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="contact-dialog" data-phone-modal>
+    <form class="contact-dialog__panel" method="dialog">
+      <div class="contact-dialog__header">
+        <h3>Llamar ahora</h3>
+        <button class="contact-dialog__close" type="button" aria-label="Cerrar" data-close-phone-modal
+          >x</button
+        >
+      </div>
+      <p>Copia el número para llamarnos directamente.</p>
+      <p class="contact-dialog__phone" data-phone-number>
+        {siteConfig.phone}
+      </p>
+      <div class="contact-dialog__actions">
+        <button class="btn btn--primary" type="button" data-copy-phone>Copiar número</button>
+      </div>
+    </form>
+  </dialog>
+</section>
+
+<script>
+  const section = document.querySelector(".cta__box") as HTMLElement | null;
+  if (!section) {
+    throw new Error("Contact section not found");
+  }
+
+  const contactEmail = section.getAttribute("data-contact-email") || "";
+  const contactPhone = section.getAttribute("data-contact-phone") || "";
+
+  const emailModal = document.querySelector("[data-email-modal]") as HTMLDialogElement | null;
+  const phoneModal = document.querySelector("[data-phone-modal]") as HTMLDialogElement | null;
+  const emailInput = document.querySelector("#contact-email") as HTMLInputElement | null;
+  const messageInput = document.querySelector("#contact-message") as HTMLTextAreaElement | null;
+
+  const openEmailBtn = document.querySelector("[data-open-email-modal]");
+  const openPhoneBtn = document.querySelector("[data-open-phone-modal]");
+  const sendEmailBtn = document.querySelector("[data-send-email]");
+  const copyPhoneBtn = document.querySelector("[data-copy-phone]");
+  const closeEmailBtn = document.querySelector("[data-close-email-modal]");
+  const closePhoneBtn = document.querySelector("[data-close-phone-modal]");
+
+  openEmailBtn?.addEventListener("click", () => emailModal?.showModal());
+  openPhoneBtn?.addEventListener("click", () => phoneModal?.showModal());
+  closeEmailBtn?.addEventListener("click", () => emailModal?.close());
+  closePhoneBtn?.addEventListener("click", () => phoneModal?.close());
+
+  sendEmailBtn?.addEventListener("click", () => {
+    const senderEmail = emailInput?.value.trim() || "";
+    const message = messageInput?.value.trim() || "";
+
+    if (!senderEmail || !message) {
+      alert("Completa tu correo y mensaje.");
+      return;
+    }
+
+    const subject = encodeURIComponent("Solicitud de desarrollo de software");
+    const body = encodeURIComponent(`Correo: ${senderEmail}\n\nMensaje:\n${message}`);
+
+    window.location.href = `mailto:${contactEmail}?subject=${subject}&body=${body}`;
+    emailModal?.close();
+  });
+
+  copyPhoneBtn?.addEventListener("click", async () => {
+    if (!contactPhone) {
+      return;
+    }
+
+    await navigator.clipboard.writeText(contactPhone);
+    alert("Número copiado");
+  });
+</script>

@@ -1,0 +1,100 @@
+---
+import { processSteps } from "../data/site";
+
+const processHints = [
+  "Mapeamos riesgo técnico, costo y oportunidad antes de escribir código.",
+  "Definimos una arquitectura estable y entregables por prioridad de negocio.",
+  "Liberamos por iteraciones cortas con pruebas para evitar regresiones.",
+  "Aplicamos controles de calidad, seguridad y checklist de salida a producción.",
+  "Monitoreamos, medimos impacto y priorizamos mejoras de forma continua.",
+];
+---
+
+<section class="process" id="proceso" aria-labelledby="process-title">
+  <div class="container">
+    <p class="section-kicker">Metodo de trabajo</p>
+    <h2 id="process-title">Asi convertimos tu idea en una solución de alto impacto</h2>
+    <p class="section-intro">
+      Trabajamos con un proceso claro y transparente para entregar software robusto, seguro y alineado a tus
+      objetivos.
+    </p>
+    <ol class="process__timeline">
+      {
+        processSteps.map((step, index) => (
+          <li class="process-step">
+            <span>{String(index + 1).padStart(2, "0")}</span>
+            <div class="process-step__content">
+              <p>{step}</p>
+              <p class="process-step__reveal" data-target={processHints[index] ?? ""} />
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<script>
+  const steps = document.querySelectorAll(".process-step");
+  const binaryChars = "01";
+
+  const randomBinary = (length: number): string =>
+    Array.from({ length }, () => binaryChars[Math.floor(Math.random() * binaryChars.length)]).join("");
+
+  const decode = (target: string, output: HTMLElement): void => {
+    const frames = Math.max(14, Math.min(28, target.length));
+    let frame = 0;
+
+    if (output.dataset.timer) {
+      clearInterval(Number(output.dataset.timer));
+    }
+
+    const timer = window.setInterval(() => {
+      frame += 1;
+      const revealed = Math.floor((frame / frames) * target.length);
+      const prefix = target.slice(0, revealed);
+      const suffix = randomBinary(target.length - revealed);
+      output.textContent = `${prefix}${suffix}`;
+
+      if (frame >= frames) {
+        clearInterval(timer);
+        output.textContent = target;
+        output.dataset.timer = "";
+      }
+    }, 34);
+
+    output.dataset.timer = String(timer);
+  };
+
+  steps.forEach((step) => {
+    const reveal = step.querySelector(".process-step__reveal");
+
+    if (!(reveal instanceof HTMLElement)) {
+      return;
+    }
+
+    const target = reveal.dataset.target?.trim() ?? "";
+    if (!target) {
+      return;
+    }
+
+    const show = () => {
+      step.classList.add("is-hovered");
+      decode(target, reveal);
+    };
+
+    const hide = () => {
+      step.classList.remove("is-hovered");
+      if (reveal.dataset.timer) {
+        clearInterval(Number(reveal.dataset.timer));
+        reveal.dataset.timer = "";
+      }
+      reveal.textContent = "";
+    };
+
+    step.addEventListener("mouseenter", show);
+    step.addEventListener("mouseleave", hide);
+    step.addEventListener("focusin", show);
+    step.addEventListener("focusout", hide);
+  });
+</script>

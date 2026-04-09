@@ -1,43 +1,145 @@
-# Astro Starter Kit: Minimal
+# Landing Astro - Branding, SEO y Seguridad
 
-```sh
-npm create astro@latest -- --template minimal
+Proyecto de landing comercial para servicios de desarrollo y soluciones de software con enfoque en SEO tecnico y seguridad OWASP.
+
+## Requisitos
+
+- Node.js 22+
+- npm 10+
+
+## Configuracion de branding y contacto (Punto 1)
+
+1. Copia `.env.example` a `.env`.
+2. Reemplaza todos los valores con datos finales de tu marca.
+3. Variables clave:
+   - `PUBLIC_BRAND_NAME`
+   - `PUBLIC_LEGAL_NAME`
+   - `PUBLIC_SITE_URL`
+   - `PUBLIC_CONTACT_EMAIL`
+   - `PUBLIC_CONTACT_PHONE`
+   - `PUBLIC_LOCATION`
+   - `PUBLIC_TAGLINE`
+   - `SITE_URL`
+4. Verifica que `SITE_URL` y `PUBLIC_SITE_URL` coincidan con tu dominio oficial.
+
+## Separacion de responsabilidades (app vs servidor)
+
+- Codigo de app (`src/`): branding, contenido, SEO semantico, rutas y UI.
+- Servidor/CDN oficial (`vercel.json`): security headers reales (CSP, HSTS, etc.).
+
+Regla de oro: los headers de seguridad van en servidor/CDN. Evita duplicarlos en HTML para no crear configuraciones contradictorias.
+
+## Desarrollo local
+
+```bash
+npm install
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Build de produccion
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```bash
+npm run build
+npm run preview
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Despliegue y hardening en servidor/CDN (Punto 3)
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+Proveedor oficial de produccion: Vercel.
 
-Any static assets, like images, can be placed in the `public/` directory.
+Este repo usa `vercel.json` como unica fuente oficial de headers de seguridad en edge/CDN:
 
-## 🧞 Commands
+- `Content-Security-Policy`
+- `Strict-Transport-Security`
+- `X-Content-Type-Options`
+- `X-Frame-Options`
+- `Referrer-Policy`
+- `Permissions-Policy`
 
-All commands are run from the root of the project, from a terminal:
+### Pasos recomendados de despliegue
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+1. Despliega en Vercel con dominio propio.
+2. Fuerza HTTPS y redireccion de `http` a `https`.
+3. Configura variable de repositorio `SITE_URL` en GitHub Actions con la URL productiva.
+4. Ejecuta el workflow `Quality and Security`.
 
-## 👀 Want to learn more?
+## Auditoria automatica
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+### Headers de seguridad en produccion
+
+```bash
+SITE_URL=https://tu-dominio.com npm run audit:headers
+```
+
+### Lighthouse en produccion
+
+```bash
+SITE_URL=https://tu-dominio.com npm run audit:lighthouse
+```
+
+## SonarQube (seguridad de codigo)
+
+Incluye `sonar-project.properties` y workflow CI.
+
+### Configuracion requerida
+
+1. En GitHub Secrets agrega:
+   - `SONAR_TOKEN`
+   - `SONAR_HOST_URL` (ejemplo: `https://sonarcloud.io` o tu instancia SonarQube)
+2. Ejecuta el workflow `Quality and Security` en `main` o manualmente.
+
+### Que valida SonarQube
+
+- Code smells
+- Bugs
+- Vulnerabilities
+- Security hotspots
+- Mantenibilidad
+
+## Otras practicas aplicadas (ademas de OWASP)
+
+- DevSecOps con quality gates en CI
+  - Evidencia: `.github/workflows/quality-security.yml`
+- Supply chain security (dependencias)
+  - Evidencia: `npm run audit:deps` y `.github/dependabot.yml`
+- Accesibilidad orientada a WCAG
+  - Evidencia: foco visible para teclado y `prefers-reduced-motion`
+- SEO tecnico auditable
+  - Evidencia: Lighthouse CI + validacion de headers en produccion
+
+## Scripts disponibles
+
+- `npm run dev`
+- `npm run build`
+- `npm run preview`
+- `npm run format`
+- `npm run format:check`
+- `npm run audit:headers`
+- `npm run audit:lighthouse`
+- `npm run audit:deps`
+
+## Revision final "con lupa" (master developer)
+
+Checklist recomendada antes de merge a `main`:
+
+1. `npm run format:check`
+2. `npm run build`
+3. `npm run audit:deps`
+4. Workflow CI `Quality and Security` en verde
+
+Estado actual del proyecto:
+
+- Build: OK
+- Vulnerabilidades high/critical en dependencias: 0
+- Formato global: gestionado con Prettier + plugin Astro
+
+## Higiene del repositorio
+
+El archivo `.gitignore` ya contempla artefactos comunes para no subir "basura" al repo:
+
+- salida de build (`dist/`, `.astro/`)
+- dependencias (`node_modules/`)
+- logs (`*.log`, `npm/yarn/pnpm-debug`)
+- variables de entorno (`.env*`, excepto `.env.example`)
+- caches locales (`coverage/`, `.cache/`)
+- metadata local (`.vercel/`, `.idea/`, `.DS_Store`, `Thumbs.db`)
