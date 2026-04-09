@@ -1,0 +1,24 @@
+---
+import { services } from "../data/site";
+---
+
+<section class="services" id="servicios" aria-labelledby="services-title">
+  <div class="container">
+    <p class="section-kicker">Servicios de desarrollo</p>
+    <h2 id="services-title">Soluciones completas para cualquier escenario</h2>
+    <p class="section-intro">
+      Ejecutamos proyectos de alto impacto con una metodologia que integra producto, arquitectura y resultados
+      de negocio.
+    </p>
+    <div class="services__grid">
+      {
+        services.map((service) => (
+          <article class="service-card">
+            <h3>{service.title}</h3>
+            <p>{service.description}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -1,17 +1,24 @@
 ---
-
+import BaseLayout from "../layouts/BaseLayout.astro";
+import HeroSection from "../components/HeroSection.astro";
+import ServicesSection from "../components/ServicesSection.astro";
+import SecuritySection from "../components/SecuritySection.astro";
+import PracticesSection from "../components/PracticesSection.astro";
+import ProcessSection from "../components/ProcessSection.astro";
+import CtaSection from "../components/CtaSection.astro";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+  title="Desarrollo de Software a Medida | NexoForge Software"
+  description="Desarrollamos software desde cero, evolucionamos sistemas existentes y resolvemos necesidades complejas con enfoque en seguridad OWASP, SEO tecnico y arquitectura escalable."
+  canonicalPath="/"
+>
+  <main>
+    <HeroSection />
+    <ServicesSection />
+    <SecuritySection />
+    <PracticesSection />
+    <ProcessSection />
+    <CtaSection />
+  </main>
+</BaseLayout>

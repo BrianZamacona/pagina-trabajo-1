@@ -1,0 +1,24 @@
+---
+import { owaspPractices } from "../data/site";
+---
+
+<section class="security" id="seguridad" aria-labelledby="security-title">
+  <div class="container security__layout">
+    <div>
+      <p class="section-kicker">Seguridad por diseno</p>
+      <h2 id="security-title">Demostramos dominio real de OWASP y seguridad de aplicaciones</h2>
+      <p class="section-intro">
+        La seguridad no es una fase final. Es una capa transversal en arquitectura, codigo, infraestructura y
+        operacion.
+      </p>
+      <ul class="security__list">
+        {owaspPractices.map((practice) => <li>{practice}</li>)}
+      </ul>
+    </div>
+    <aside class="security__badge" aria-label="Compromiso de seguridad">
+      <p class="security__badge-label">Checklist de seguridad</p>
+      <p class="security__badge-score">OWASP Ready</p>
+      <p>Top 10 + ASVS + hardening de despliegue</p>
+    </aside>
+  </div>
+</section>
