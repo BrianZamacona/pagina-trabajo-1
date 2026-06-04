@@ -17,7 +17,7 @@
     "audit:deps": "npm audit --audit-level=high"
   },
   "dependencies": {
-    "astro": "^6.1.5"
+    "astro": "^6.4.4"
   },
   "devDependencies": {
     "prettier": "^3.8.1",
